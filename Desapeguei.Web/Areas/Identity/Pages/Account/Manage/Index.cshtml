@@ -1,0 +1,77 @@
+﻿@page
+@model Desapeguei.Web.Areas.Identity.Pages.Account.Manage.IndexModel
+
+@{
+    ViewData["Title"] = "Minha conta";
+}
+
+<div class="perfil-container">
+
+    <div class="perfil-topo">
+        <h1>Minha conta</h1>
+        <p>Altere as configurações da sua conta</p>
+    </div>
+
+    <div class="perfil-conteudo">
+
+        <div class="perfil-menu">
+            <a asp-page="./Index" class="perfil-menu-link ativo">Perfil</a>
+            <a asp-page="./MinhasCompras" class="perfil-menu-link">Minhas compras</a>
+            <a asp-page="./Email" class="perfil-menu-link">E-mail</a>
+            <a asp-page="./Senha" class="perfil-menu-link">Senha</a>
+            <a asp-page="./DadosPessoais" class="perfil-menu-link">Dados pessoais</a>
+            <a asp-page="./MinhasVendas" class="perfil-menu-link">Minhas vendas</a>
+        </div>
+
+        <div class="perfil-card">
+
+            <div class="perfil-cabecalho">
+
+                <div class="perfil-foto">
+                    <img src="@Model.FotoUrl" alt="Foto do perfil">
+                </div>
+
+
+                <div>
+                    <h2>Meu perfil</h2>
+                    <p>@Model.Email</p>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="perfil-informacoes">
+
+                <h3>Informações da conta</h3>
+
+                <label>E-mail</label>
+
+                <div class="perfil-email">
+                    @Model.Email
+                </div>
+
+                <form method="post" enctype="multipart/form-data">
+
+                    <input type="file"
+                           id="Foto"
+                           name="Foto"
+                           accept="image/png,image/jpeg,image/webp"
+                           style="display:none"
+                           onchange="this.form.submit()" />
+
+                    <button type="button"
+                            class="btn-alterar-foto"
+                            onclick="document.getElementById('Foto').click()">
+                        Alterar foto
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

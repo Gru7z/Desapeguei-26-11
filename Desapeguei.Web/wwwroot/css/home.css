@@ -1,0 +1,1633 @@
+/* =========================================================
+   DESAPEGUEI - home.css
+
+   ÍNDICE
+   1.  Base
+   2.  Cabeçalho (header principal)
+   3.  Produtos (cards da home)
+   4.  Header compacto (checkout / vender)
+   5.  Pagamento
+   6.  Cartão de crédito
+   7.  Painel Admin
+       7.1 Topo e busca
+       7.2 Mensagens
+       7.3 Tabela (cores do tema)
+       7.4 Linha expansível
+       7.5 Status e botões
+       7.6 Edição de produto
+   8.  Rodapé
+   9.  Páginas de informações
+   10. Minha conta (perfil, dados, e-mail, senha)
+   11. Responsivo (tablet e celular)
+   ========================================================= */
+
+
+/* =========================================================
+   1. BASE
+   ========================================================= */
+
+html,
+body {
+    background-color: #b6845f;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100%;
+}
+
+main {
+    margin-top: 30px;
+}
+
+
+/* =========================================================
+   2. CABEÇALHO
+   ========================================================= */
+
+.header-custom {
+    background-color: #a85f2d;
+    width: 100%;
+    padding: 10px;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.titulo-site {
+    font-size: 3rem;
+    color: white;
+    text-align: center;
+    text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.4);
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+/* ---------- Logos e ícones ---------- */
+
+.logo-perfil,
+.carrinho {
+    object-fit: cover;
+}
+
+.logo-perfil {
+    width: 45px;
+    height: 45px;
+}
+
+.carrinho {
+    width: 35px;
+    height: 35px;
+}
+
+.logo-site {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* ---------- Pesquisa ---------- */
+
+.barra-pesquisa {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 10px;
+}
+
+    .barra-pesquisa input {
+        border-radius: 10px 0 0 10px;
+    }
+
+    .barra-pesquisa img {
+        width: 20px;
+        height: 20px;
+    }
+
+.lupa {
+    background: #c79a78;
+    border: none;
+    border-radius: 0 10px 10px 0;
+}
+
+/* ---------- Ícones e usuário ---------- */
+
+.icones {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.usuario-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.email-usuario {
+    font-size: 14px;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-sair {
+    margin-top: 5px;
+}
+
+/* ---------- Menu e navegação ---------- */
+
+.menu-header {
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.nav-link-custom {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+    .nav-link-custom:hover {
+        color: rgb(255, 245, 109);
+    }
+
+.navegacao a {
+    color: white;
+    text-decoration: none;
+}
+
+    .navegacao a:hover {
+        color: rgb(207, 178, 13);
+    }
+
+/* ---------- Botão vender ---------- */
+
+.vender-btn {
+    background: #d3a07b;
+    color: white;
+    border: none;
+    transition: 0.3s;
+    border-radius: 8px;
+}
+
+    .vender-btn:hover {
+        background: #6f472f;
+        color: white;
+    }
+
+
+/* =========================================================
+   3. PRODUTOS (cards da home)
+   ========================================================= */
+
+.card-produto {
+    background: #efc8a7;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    transition: 0.3s;
+    height: 100%;
+}
+
+    .card-produto:hover {
+        transform: scale(1.02);
+    }
+
+.card {
+    height: 100%;
+    border: none;
+}
+
+    .card img {
+        width: 100%;
+        height: 180px;
+        object-fit: contain;
+    }
+
+
+/* =========================================================
+   4. HEADER COMPACTO (checkout / vender)
+   ========================================================= */
+
+.corpo-checkout {
+    background-color: #b6845f;
+    min-height: 100vh;
+}
+
+.header-checkout {
+    background-color: #a85f2d;
+    padding: 8px 0;
+}
+
+.logo-checkout {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.titulo-checkout {
+    color: white;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.icone-checkout {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+}
+
+.icone-checkout-link {
+    display: flex;
+    align-items: center;
+}
+
+/* Botão "voltar para página inicial" */
+
+.btn-voltar-admin {
+    background-color: #7d421f;
+    color: white !important;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: 0.2s;
+    display: inline-block;
+}
+
+    .btn-voltar-admin:hover {
+        background-color: #633418;
+        color: white !important;
+    }
+
+
+/* =========================================================
+   5. PAGAMENTO
+   ========================================================= */
+
+.painel-pagamento {
+    background: linear-gradient(180deg, #fbe3c9 0%, #efc8a7 100%);
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 32px;
+    border-radius: 18px;
+    border-top: 5px solid #a85f2d;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    animation: apareceCheckout 0.35s ease;
+}
+
+    .painel-pagamento h4 {
+        color: #4a2c17;
+        font-weight: 800;
+        margin-bottom: 22px;
+        letter-spacing: 0.3px;
+    }
+
+.opcao-pagamento {
+    background: #f7ddc3;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    border: 2px solid transparent;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+    .opcao-pagamento:hover {
+        border-color: #a85f2d;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .opcao-pagamento.selecionada {
+        border-color: #a85f2d;
+        background: #f2cda4;
+        box-shadow: 0 6px 16px rgba(168, 95, 45, 0.35);
+    }
+
+    .opcao-pagamento .form-check-input {
+        margin-top: 4px;
+        width: 1.15em;
+        height: 1.15em;
+    }
+
+        .opcao-pagamento .form-check-input:checked {
+            background-color: #a85f2d;
+            border-color: #a85f2d;
+        }
+
+.opcao-pagamento-texto strong {
+    display: block;
+    color: #4a2c17;
+    letter-spacing: 0.5px;
+}
+
+.opcao-pagamento-texto small {
+    color: #6f472f;
+}
+
+.btn-confirmar-pagamento {
+    background: linear-gradient(135deg, #e0503f, #c0392b);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-top: 14px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 14px rgba(192, 57, 43, 0.4);
+    transition: 0.25s ease;
+}
+
+    .btn-confirmar-pagamento:hover {
+        background: linear-gradient(135deg, #c0392b, #922b21);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(146, 43, 33, 0.5);
+    }
+
+
+/* =========================================================
+   6. CARTÃO DE CRÉDITO
+   ========================================================= */
+
+.painel-cartao {
+    background: #ffffff;
+    max-width: 520px;
+    margin: 40px auto;
+    padding: 32px;
+    border-radius: 18px;
+    border-top: 5px solid #1f1f1f;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    animation: apareceCheckout 0.35s ease;
+}
+
+    .painel-cartao h4 {
+        color: #4a2c17;
+        font-weight: 800;
+        margin-bottom: 22px;
+        text-align: center;
+    }
+
+    .painel-cartao label {
+        font-weight: 600;
+        color: #4a2c17;
+        font-size: 0.9rem;
+    }
+
+    .painel-cartao .form-control {
+        background: #f4ede6;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        margin-bottom: 14px;
+        padding: 10px 14px;
+        transition: 0.2s;
+    }
+
+        .painel-cartao .form-control:focus {
+            border-color: #a85f2d;
+            box-shadow: 0 0 0 3px rgba(168, 95, 45, 0.2);
+            background: #fff;
+        }
+
+.acoes-cartao {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-cancelar-cartao {
+    background: #e9e9e9;
+    color: #333;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    flex: 1;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+    .btn-cancelar-cartao:hover {
+        background: #ddd;
+        color: #333;
+    }
+
+.btn-confirmar-cartao {
+    background: linear-gradient(135deg, #333, #1f1f1f);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    flex: 1;
+    font-weight: bold;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    transition: 0.25s ease;
+}
+
+    .btn-confirmar-cartao:hover {
+        background: #000;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+/* Animação usada pelos painéis de pagamento e cartão */
+
+@keyframes apareceCheckout {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   7. PAINEL ADMIN
+   ========================================================= */
+
+.admin-container {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 40px 30px 70px;
+    color: white;
+}
+
+/* ---------- 7.1 Topo e busca ---------- */
+
+.admin-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 30px;
+}
+
+.admin-titulo {
+    font-size: 38px;
+    font-weight: bold;
+    margin: 0;
+    color: white;
+}
+
+.admin-subtitulo {
+    display: block;
+    margin-top: 8px;
+    color: #6f472f;
+    font-size: 17px;
+    font-weight: bold;
+    border-color: white;
+}
+
+.admin-busca {
+    display: flex;
+    width: 480px;
+}
+
+    .admin-busca input {
+        height: 50px;
+        border: none;
+        padding: 0 18px;
+        font-size: 16px;
+        border-radius: 10px 0 0 10px;
+        outline: none;
+    }
+
+        .admin-busca input:focus {
+            box-shadow: 0 0 0 2px #a85f2d;
+        }
+
+.btn-admin-buscar {
+    height: 50px;
+    padding: 0 28px;
+    border: none;
+    background: #a85f2d;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 0 10px 10px 0;
+    cursor: pointer;
+}
+
+    .btn-admin-buscar:hover {
+        background: #c8783a;
+    }
+
+/* ---------- 7.2 Mensagens ---------- */
+
+.admin-alerta {
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.admin-vazio {
+    background: #333333;
+    border-radius: 15px;
+    padding: 70px 20px;
+    text-align: center;
+    color: #c9824d;
+    font-size: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);  
+}
+
+/* ---------- 7.3 Tabela (cores do tema) ----------
+   Cores da tabela ficam nas variáveis abaixo: é só trocar aqui.
+   - linha normal: marrom do tema
+   - linha com mouse / aberta: branco
+*/   
+
+.tabela-admin-wrapper {
+    --admin-linha: white;
+    --admin-linha-hover: #d3a07b;
+    --admin-detalhes: #fff5ed;
+    --admin-divisor: rgba(74, 44, 23, 0.18);
+    --admin-texto: #4a2c17;
+    background: var(--admin-linha);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.tabela-admin {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* larguras previsíveis: título longo não estoura a tabela */
+}
+
+    /* Larguras das colunas */
+
+    .tabela-admin .col-produto {
+        width: auto;
+    }
+
+    .tabela-admin .col-categoria {
+        width: 120px;
+    }
+
+    .tabela-admin .col-preco {
+        width: 115px;
+        white-space: nowrap;
+    }
+
+    .tabela-admin .col-criador {
+        width: 190px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .tabela-admin .col-data {
+        width: 105px;
+        white-space: nowrap;
+    }
+
+    .tabela-admin .col-status {
+        width: 95px;
+    }
+
+    .tabela-admin .col-seta {
+        width: 50px;
+        text-align: center;
+    }
+
+    /* Cabeçalho */
+
+    .tabela-admin thead {
+        background: #a85f2d;
+        color: white;
+    }
+
+    .tabela-admin th {
+        padding: 17px 15px;
+        text-align: left;
+        font-size: 14px;
+        text-transform: uppercase;
+    }
+
+    /* Corpo */
+
+    .tabela-admin td {
+        padding: 15px;
+        color: var(--admin-texto);
+        border-bottom: 1px solid var(--admin-divisor);
+        vertical-align: middle;
+    }
+
+/* Produto (imagem + título) */
+
+.td-produto {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+    min-width: 0;
+}
+
+.miniatura-admin {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.titulo-produto {
+    min-width: 0;
+    overflow-wrap: anywhere; /* quebra títulos sem espaços (aaaaaa...) */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ---------- 7.4 Linha expansível ---------- */
+
+.linha-produto {
+    background: var(--admin-linha);
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+    .linha-produto:hover,
+    .linha-produto:focus-visible,
+    .linha-produto.aberta {
+        background: var(--admin-linha-hover);
+        outline: none;
+    }
+
+        .linha-produto.aberta td {
+            border-bottom-color: transparent;
+        }
+
+        .linha-produto.aberta .titulo-produto {
+            -webkit-line-clamp: unset;
+            display: block;
+        }
+
+.seta-expandir {
+    display: inline-block;
+    color: #a85f2d;
+    font-size: 18px;
+    transition: transform 0.2s;
+}
+
+.linha-produto.aberta .seta-expandir {
+    transform: rotate(180deg);
+}
+
+.linha-detalhes[hidden] {
+    display: none;
+}
+
+.linha-detalhes td {
+    padding: 0;
+    background: var(--admin-detalhes);
+}
+
+.detalhes-admin {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 4px 20px 20px 90px;
+}
+
+.detalhes-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+    .detalhes-texto p {
+        margin: 4px 0 0;
+        color: var(--admin-texto);
+        overflow-wrap: anywhere;
+        max-height: 140px;
+        overflow-y: auto;
+    }
+
+.detalhes-rotulo {
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #a85f2d;
+}
+
+/* ---------- 7.5 Status e botões ---------- */
+
+.badge-admin {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badge-ativo {
+    background: #d9f2df;
+    color: #24733b;
+}
+
+.badge-oculto {
+    background: #f5dddd;
+    color: #a32d2d;
+}
+
+.acoes-admin {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.btn-admin {
+    border: none;
+    border-radius: 7px;
+    padding: 8px 12px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-editar-admin {
+    background: #3978b9;
+}
+
+    .btn-editar-admin:hover {
+        background: #285c91;
+        color: white;
+    }
+
+.btn-ocultar-admin {
+    background: #d69228;
+}
+
+    .btn-ocultar-admin:hover {
+        background: #b47418;
+    }
+
+.btn-apagar-admin {
+    background: #bd4034;
+}
+
+    .btn-apagar-admin:hover {
+        background: #962e25;
+    }
+
+/* Link "Painel Admin" no menu do site */
+
+.btn-admin-link {
+    background: #7d421f;
+    color: white !important;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 10px 18px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+    .btn-admin-link:hover {
+        background: #633418;
+        color: white !important;
+    }
+
+/* ---------- 7.6 Edição de produto ---------- */
+
+.admin-editar-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    color: #4a2c17;
+}
+
+.link-voltar-admin {
+    display: inline-block;
+    color: #a85f2d;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 14px;
+}
+
+    .link-voltar-admin:hover {
+        color: #6f472f;
+    }
+
+.form-label-admin {
+    display: block;
+    font-weight: 600;
+    color: #4a2c17;
+    margin-bottom: 6px;
+}
+
+.campo-admin {
+    background: #f4ede6;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 10px 14px;
+    transition: 0.2s;
+}
+
+    .campo-admin:focus {
+        border-color: #a85f2d;
+        box-shadow: 0 0 0 3px rgba(168, 95, 45, 0.2);
+        background: #fff;
+    }
+
+.campo-admin-textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.preview-imagem-admin {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f4ede6;
+}
+
+    .preview-imagem-admin img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.label-disponivel-admin {
+    color: #4a2c17;
+    font-weight: 600;
+}
+
+.acoes-editar-admin {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.btn-cancelar-editar-admin {
+    background: #e9e9e9;
+    color: #333;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    flex: 1;
+    text-align: center;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    .btn-cancelar-editar-admin:hover {
+        background: #ddd;
+        color: #333;
+    }
+
+.btn-salvar-admin {
+    background: linear-gradient(135deg, #4fc989, #3cb371);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    flex: 1;
+    font-weight: bold;
+    box-shadow: 0 6px 14px rgba(60, 179, 113, 0.4);
+    transition: 0.25s ease;
+}
+
+    .btn-salvar-admin:hover {
+        background: linear-gradient(135deg, #3cb371, #2e8b57);
+        color: white;
+        transform: translateY(-2px);
+    }
+
+
+/* =========================================================
+   8. RODAPÉ
+   ========================================================= */
+
+footer {
+    margin-top: 50px;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.footer-desapeguei {
+    background-color: #a85f2d;
+    color: white;
+    margin-top: 60px;
+    padding: 45px 6% 20px;
+}
+
+.footer-conteudo {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.footer-coluna {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 150px;
+}
+
+    .footer-coluna h4 {
+        font-size: 14px;
+        margin-bottom: 8px;
+        font-weight: bold;
+    }
+
+    .footer-coluna p {
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .footer-coluna a {
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+        .footer-coluna a:hover {
+            text-decoration: underline;
+            color: #fff56d;
+        }
+
+.footer-final {
+    max-width: 1400px;
+    margin: 35px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* =========================================================
+   9. PÁGINAS DE INFORMAÇÕES
+   ========================================================= */
+
+.pagina-informacao {
+    max-width: 950px;
+    margin: 20px auto;
+    background-color: #fffaf5;
+    padding: 45px 60px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(74, 44, 23, 0.2);
+    border-top: 7px solid #a85f2d;
+}
+
+    .pagina-informacao h2 {
+        color: #4a2c17;
+        text-align: center;
+        font-size: 34px;
+        font-weight: bold;
+        margin-bottom: 35px;
+    }
+
+    .pagina-informacao h4 {
+        color: #a85f2d;
+        font-size: 20px;
+        margin-top: 28px;
+        margin-bottom: 10px;
+    }
+
+    .pagina-informacao p {
+        color: #4a2c17;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+.informacao-contato {
+    background-color: #f3d1b1;
+    border-radius: 15px;
+    padding: 25px 30px;
+    margin-top: 25px;
+}
+
+    .informacao-contato p {
+        margin-bottom: 12px;
+    }
+
+.voltar-btn {
+    display: block;
+    width: fit-content;
+    margin: 35px auto 0;
+    background-color: #a85f2d;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+    .voltar-btn:hover {
+        background-color: #6f472f;
+        color: #fff56d;
+        transform: translateY(-2px);
+    }
+
+
+/* =========================================================
+   10. MINHA CONTA (perfil, dados pessoais, e-mail, senha)
+   As quatro telas compartilham o mesmo visual.
+   ========================================================= */
+
+/* ---------- Estrutura da página ---------- */
+
+.perfil-container,
+.dados-container,
+.email-container,
+.senha-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 45px 30px;
+}
+
+.perfil-topo,
+.dados-topo,
+.email-topo,
+.senha-topo {
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    padding-bottom: 20px;
+}
+
+    .perfil-topo h1,
+    .dados-topo h1,
+    .email-topo h1,
+    .senha-topo h1 {
+        color: white;
+        font-size: 38px;
+        font-weight: bold;
+        margin: 0;
+    }
+
+    .perfil-topo p,
+    .dados-topo p,
+    .email-topo p,
+    .senha-topo p {
+        color: #6f472f;
+        font-size: 20px;
+        font-weight: bold;
+        margin-top: 8px;
+    }
+
+.perfil-conteudo,
+.dados-conteudo,
+.email-conteudo,
+.senha-conteudo {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* ---------- Menu lateral ---------- */
+
+.perfil-menu {
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+}
+
+.perfil-menu-link {
+    color: white;
+    text-decoration: none;
+    padding: 15px 18px;
+    font-size: 17px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    transition: 0.2s;
+}
+
+    .perfil-menu-link:hover {
+        background-color: #c9824d;
+        color: white;
+    }
+
+    .perfil-menu-link.ativo {
+        background-color: #a85f2d;
+        color: white;
+        font-weight: bold;
+    }
+
+/* ---------- Cards ---------- */
+
+.perfil-card,
+.dados-lista,
+.email-card,
+.senha-card {
+    background-color: #fffaf5;
+    width: 550px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+    .email-card h2,
+    .senha-card h2 {
+        color: #4a2c17;
+        font-size: 25px;
+        margin: 0 0 5px;
+    }
+
+    .email-card > p,
+    .senha-card > p {
+        color: #6f472f;
+        margin-bottom: 25px;
+    }
+
+/* ---------- Perfil (foto e cabeçalho) ---------- */
+
+.perfil-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.perfil-foto {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #efc8a7;
+}
+
+    .perfil-foto img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.perfil-cabecalho h2 {
+    color: #4a2c17;
+    margin: 0;
+    font-size: 25px;
+}
+
+.perfil-cabecalho p {
+    color: #6f472f;
+    margin-top: 5px;
+}
+
+.perfil-card hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 25px 0;
+}
+
+.perfil-informacoes h3 {
+    color: #4a2c17;
+    margin-bottom: 20px;
+}
+
+/* ---------- Campos, rótulos e valores ---------- */
+
+.dados-item,
+.email-item,
+.senha-item {
+    margin-bottom: 20px;
+}
+
+    .dados-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .perfil-informacoes label,
+    .dados-item label,
+    .email-item label,
+    .senha-item label {
+        display: block;
+        color: #6f472f;
+        font-weight: bold;
+        margin-bottom: 7px;
+    }
+
+.perfil-email,
+.dados-valor,
+.email-valor {
+    background-color: #f4ede6;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 14px;
+    color: #4a2c17;
+}
+
+.perfil-email {
+    margin-bottom: 20px;
+}
+
+.email-input,
+.senha-input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #f4ede6;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 14px;
+    color: #4a2c17;
+    font-size: 16px;
+}
+
+    .email-input:focus,
+    .senha-input:focus {
+        border-color: #a85f2d;
+        outline: none;
+    }
+
+/* ---------- Botões ---------- */
+
+.btn-alterar-foto,
+.btn-email,
+.btn-senha {
+    background-color: #a85f2d;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+    .btn-alterar-foto:hover,
+    .btn-email:hover,
+    .btn-senha:hover {
+        background-color: #7d421f;
+    }
+
+
+/* =========================================================
+   11. RESPONSIVO
+   ========================================================= */
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 992px) {
+
+    .titulo-site {
+        font-size: 2.6rem;
+    }
+
+    .logo-perfil {
+        width: 50px;
+        height: 50px;
+    }
+
+    .nav-link-custom {
+        font-size: 1.1rem;
+    }
+
+    .barra-pesquisa input {
+        font-size: 1rem;
+    }
+
+    .card img {
+        height: 160px;
+    }
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 768px) {
+
+    /* Cabeçalho */
+
+    .top-header {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .titulo-site {
+        font-size: 2.2rem;
+        margin-top: 15px;
+        text-align: center;
+    }
+
+    .barra-pesquisa {
+        width: 100%;
+        max-width: 220px;
+    }
+
+        .barra-pesquisa input {
+            font-size: 12px;
+        }
+
+    .icones {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-left: 0;
+    }
+
+    .usuario-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .email-usuario {
+        font-size: 11px;
+        max-width: 120px;
+        text-align: center;
+    }
+
+    .btn-sair {
+        padding: 4px 10px;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    .menu-header {
+        gap: 12px;
+        padding: 0 10px;
+        justify-content: center;
+    }
+
+    .nav-link-custom {
+        font-size: 0.95rem;
+    }
+
+    .vender-btn {
+        width: 90%;
+        max-width: 300px;
+        font-size: 1rem;
+    }
+
+    .logo-site {
+        width: 45px;
+        height: 45px;
+    }
+
+    .logo-perfil {
+        width: 38px;
+        height: 38px;
+    }
+
+    .carrinho {
+        width: 26px;
+        height: 26px;
+    }
+
+    .card img {
+        height: 150px;
+    }
+
+    /* Painel admin */
+
+    .admin-busca input {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .acoes-admin {
+        justify-content: flex-start;
+    }
+
+    /* no celular a tabela rola na horizontal em vez de cortar colunas */
+    .tabela-admin-wrapper {
+        overflow-x: auto;
+    }
+
+    .tabela-admin {
+        min-width: 760px;
+    }
+
+    .detalhes-admin {
+        flex-direction: column;
+        padding: 4px 15px 18px;
+    }
+
+    /* Rodapé */
+
+    .footer-conteudo {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .footer-desapeguei {
+        padding: 35px 25px 20px;
+    }
+
+    .footer-final {
+        text-align: center;
+    }
+
+    /* Páginas de informações */
+
+    .pagina-informacao {
+        padding: 30px 25px;
+    }
+
+        .pagina-informacao h2 {
+            font-size: 26px;
+        }
+
+    /* Minha conta */
+
+    .perfil-container,
+    .dados-container,
+    .email-container,
+    .senha-container {
+        padding: 30px 20px;
+    }
+
+    .perfil-topo h1,
+    .dados-topo h1,
+    .email-topo h1,
+    .senha-topo h1 {
+        font-size: 30px;
+    }
+
+    .perfil-conteudo,
+    .dados-conteudo,
+    .email-conteudo,
+    .senha-conteudo {
+        flex-direction: column;
+    }
+
+    .perfil-menu {
+        width: 100%;
+    }
+
+    .perfil-card,
+    .dados-lista,
+    .email-card,
+    .senha-card {
+        width: auto;
+    }
+}
+/* ================= ABAS DO PAINEL ADMIN ================= */
+
+
+.abas-admin {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #4a4a4a;
+}
+
+.aba-admin {
+    padding: 12px 28px;
+    margin-bottom: -2px;
+    border-radius: 10px 10px 0 0;
+    background: #a85f2d; /* marrom escuro */
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+    .aba-admin:hover {
+        background: #f3e3c8; /* bege ao passar o mouse */
+        color: #4a2c17; /* texto marrom para dar leitura no bege */
+    }
+
+    .aba-admin.ativa {
+        background: #57342d; /* aba selecionada: marrom mais escuro */
+        color: white;
+    }
+
+/* ================= ABA USUÁRIOS ================= */
+
+.email-usuario-admin {
+    font-size: 13px;
+    color: #8a6a52;
+    word-break: break-all;
+}
+
+.badge-tipo-admin {
+    background: #dbe8f7;
+    color: #2a5a8c;
+}
+
+.badge-tipo-comum {
+    background: #ececec;
+    color: #555555;
+}
+
+.btn-desativar-admin {
+    background: #bd4034;
+}
+
+    .btn-desativar-admin:hover {
+        background: #962e25;
+    }
+
+.btn-reativar-admin {
+    background: #2f8f4e;
+}
+
+    .btn-reativar-admin:hover {
+        background: #236d3b;
+    }
+
+.texto-voce-admin {
+    font-size: 13px;
+    font-style: italic;
+    color: #8a6a52;
+    padding: 8px 12px;
+}
+
+.btn-tornar-admin {
+    background: #3978b9;
+}
+
+    .btn-tornar-admin:hover {
+        background: #285c91;
+    }
+
+.btn-remover-admin {
+    background: #7d421f;
+}
+
+    .btn-remover-admin:hover {
+        background: #633418;
+    }
+
+/* =========================================================
+   12. CARROSSEL DE IMAGENS DO PRODUTO (modal da home)
+   ========================================================= */
+
+.seta-imagem {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background-color: #fff8f1;
+    color: #a85f2d;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    z-index: 10;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.seta-imagem:hover {
+        background-color: #a85f2d;
+        color: white;
+    }
+
+.imagem-anterior {
+    left: 10px;
+}
+
+.imagem-proxima {
+    right: 10px;
+}
+
+.contador-imagens {
+    text-align: center;
+    margin: 10px 0 0;
+    padding: 5px 14px;
+    background-color: #ead8c8;
+    color: #754323;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}

@@ -1,0 +1,15 @@
+﻿@{
+    var abaAtiva = ViewData["AbaAtiva"]?.ToString() ?? "Produtos";
+}
+
+<nav class="abas-admin">
+    <a asp-controller="Admin" asp-action="Index"
+       class="aba-admin @(abaAtiva == "Produtos" ? "ativa" : "")">
+        Produtos
+    </a>
+
+    <a asp-controller="Admin" asp-action="Usuarios"
+       class="aba-admin @(abaAtiva == "Usuarios" ? "ativa" : "")">
+        Usuários
+    </a>
+</nav>

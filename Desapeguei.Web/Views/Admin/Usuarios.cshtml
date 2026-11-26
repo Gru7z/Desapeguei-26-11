@@ -1,0 +1,136 @@
+﻿@model List<Desapeguei.Web.Models.UsuarioAdminViewModel>
+
+@{
+    ViewData["Title"] = "Painel Admin - Usuários";
+    var busca = ViewData["Busca"]?.ToString() ?? "";
+    var total = Model.Count;
+    var ativos = Model.Count(u => u.Ativo);
+    var desativados = total - ativos;
+}
+
+<div class="admin-container">
+
+    <partial name="_AbasAdmin" />
+
+    <div class="admin-topo">
+        <div>
+            <h2 class="admin-titulo">Usuários cadastrados</h2>
+            <span class="admin-subtitulo">
+                @total usuário(s) no total &middot; @ativos ativo(s) &middot; @desativados desativado(s)
+            </span>
+        </div>
+
+        <form method="get" asp-controller="Admin" asp-action="Usuarios" class="admin-busca">
+            <input type="text" name="busca" value="@busca" class="form-control" placeholder="Buscar por nome, e-mail ou telefone...">
+            <button type="submit" class="btn-admin-buscar">Buscar</button>
+        </form>
+    </div>
+
+    @if (TempData["MensagemAdmin"] != null)
+    {
+        <div class="alert alert-success admin-alerta">@TempData["MensagemAdmin"]</div>
+    }
+
+    @if (TempData["ErroAdmin"] != null)
+    {
+        <div class="alert alert-danger admin-alerta">@TempData["ErroAdmin"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <p class="admin-vazio">Nenhum usuário encontrado.</p>
+    }
+    else
+    {
+        <div class="tabela-admin-wrapper">
+            <table class="tabela-admin">
+                <thead>
+                    <tr>
+                        <th>Usuário</th>
+                        <th>Telefone</th>
+                        <th>Tipo</th>
+                        <th>Status</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var usuario in Model)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@(string.IsNullOrWhiteSpace(usuario.Nome) ? "—" : usuario.Nome)</strong>
+                                <div class="email-usuario-admin">@usuario.Email</div>
+                            </td>
+
+                            <td>@(string.IsNullOrWhiteSpace(usuario.Telefone) ? "—" : usuario.Telefone)</td>
+
+                            <td>
+                                @if (usuario.Admin)
+                                {
+                                    <span class="badge-admin badge-tipo-admin">Admin</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-admin badge-tipo-comum">Usuário</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (usuario.Ativo)
+                                {
+                                    <span class="badge-admin badge-ativo">Ativo</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-admin badge-oculto">Desativado</span>
+                                }
+                            </td>
+
+                            <td class="text-end acoes-admin">
+                                @if (usuario.EhVoceMesmo)
+                                {
+                                    <span class="texto-voce-admin">Você</span>
+                                }
+                                else
+                                {
+                                    if (usuario.Admin || usuario.Ativo)
+                                    {
+                                        <form asp-controller="Admin" asp-action="AlternarAdmin" asp-route-id="@usuario.Id" method="post" class="d-inline"
+                                              data-email="@usuario.Email"
+                                              data-admin="@(usuario.Admin ? "1" : "0")"
+                                              onsubmit="return confirm(this.dataset.admin === '1'
+                                            ? 'Remover o acesso de admin de ' + this.dataset.email + '?'
+                                            : 'Tornar ' + this.dataset.email + ' administrador? Essa pessoa poderá editar e apagar produtos e desativar contas.');">
+                                            <input type="hidden" name="busca" value="@busca" />
+                                            <button type="submit" class="btn-admin @(usuario.Admin ? "btn-remover-admin" : "btn-tornar-admin")">
+                                                @(usuario.Admin ? "Remover admin" : "Tornar admin")
+                                            </button>
+                                        </form>
+                                    }
+
+                                    if (usuario.Ativo)
+                                    {
+                                        <form asp-controller="Admin" asp-action="AlternarUsuario" asp-route-id="@usuario.Id" method="post" class="d-inline"
+                                              data-email="@usuario.Email"
+                                              onsubmit="return confirm('Desativar a conta de ' + this.dataset.email + '? Essa pessoa não conseguirá mais entrar no site.');">
+                                            <input type="hidden" name="busca" value="@busca" />
+                                            <button type="submit" class="btn-admin btn-desativar-admin">Desativar</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-controller="Admin" asp-action="AlternarUsuario" asp-route-id="@usuario.Id" method="post" class="d-inline">
+                                            <input type="hidden" name="busca" value="@busca" />
+                                            <button type="submit" class="btn-admin btn-reativar-admin">Reativar</button>
+                                        </form>
+                                    }
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+</div>

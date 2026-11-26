@@ -1,0 +1,247 @@
+
+@{
+    ViewData["Title"] = "Quero Vender";
+}
+
+<div class="vender-container">
+
+    <form id="formVenderProduto" enctype="multipart/form-data">
+
+        @Html.AntiForgeryToken()
+
+        <input type="text"
+               class="form-control titulo-produto-input"
+               id="tituloProduto"
+               name="Titulo"
+               placeholder="Título do anúncio (ex: Mesa Gamer usada)"
+               required>
+
+        <div class="row g-3">
+
+           
+            
+            <!-- IMAGEM -->
+            <div class="col-6 col-md-3">
+
+                <div class="upload-box" id="boxImagens">
+
+                    <div id="previewImagens" class="preview-imagens">
+
+                        <span id="semImagens">
+                            Nenhuma imagem selecionada
+                        </span>
+
+                        <button type="button"
+                                id="btnImagemAnterior"
+                                class="seta-imagem">
+                            ‹
+                        </button>
+
+                        <img id="imagemAtual"
+                             class="imagem-atual"
+                             style="display: none;">
+
+                        <button type="button"
+                                id="btnProximaImagem"
+                                class="seta-imagem">
+                            ›
+                        </button>
+
+                        <span id="contadorImagens" class="contador-imagens"></span>
+
+                    </div>
+
+                    <button type="button"
+                            id="btnAdicionarImagem"
+                            class="btn-adicionar-imagem">
+                        + Adicionar mais imagens
+                    </button>
+
+                </div>
+
+                <input type="file"
+                       id="inputImagem"
+                       name="Imagens"
+                       accept="image/*"
+                       class="d-none"
+                       multiple>
+
+            </div>
+
+
+            <!-- VÍDEO -->
+            <div class="col-6 col-md-3">
+
+                <label class="upload-box mb-0"
+                       for="inputVideo"
+                       id="boxVideo">
+
+                    <img src="~/img/avatar.png"
+                         class="icone-upload"
+                         id="iconeVideo">
+
+                    <span id="textoVideo">
+                        Adicionar vídeo
+                    </span>
+
+                    <video id="previewVideo" controls></video>
+
+                </label>
+
+                <input type="file"
+                       id="inputVideo"
+                       name="Video"
+                       accept="video/*"
+                       class="d-none">
+
+            </div>
+
+            <!-- DESCRIÇÃO -->
+            <div class="col-12 col-md-6">
+
+                <textarea class="form-control descricao-produto"
+                          id="descricaoProduto"
+                          name="Descricao"
+                          placeholder="Escreva a descrição do seu produto aqui..."
+                          required></textarea>
+
+            </div>
+
+        </div>
+
+
+        <!-- CATEGORIA E PREÇO -->
+        <div class="row">
+
+            <div class="col-12 col-md-6">
+
+                <div class="categoria-box">
+
+                    <strong class="d-block mb-2">
+                        Selecionar categoria
+                    </strong>
+
+                    <div class="form-check">
+                        <input class="form-check-input categoria-radio"
+                               type="radio"
+                               name="Categoria"
+                               value="Roupas"
+                               id="catRoupas">
+
+                        <label class="form-check-label"
+                               for="catRoupas">
+                            Roupas
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input categoria-radio"
+                               type="radio"
+                               name="Categoria"
+                               value="Calçados"
+                               id="catCalcados">
+
+                        <label class="form-check-label"
+                               for="catCalcados">
+                            Calçados
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input categoria-radio"
+                               type="radio"
+                               name="Categoria"
+                               value="Brinquedos"
+                               id="catBrinquedos">
+
+                        <label class="form-check-label"
+                               for="catBrinquedos">
+                            Brinquedos
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input categoria-radio"
+                               type="radio"
+                               name="Categoria"
+                               value="Acessórios"
+                               id="catAcessorios">
+
+                        <label class="form-check-label"
+                               for="catAcessorios">
+                            Acessórios
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input categoria-radio"
+                               type="radio"
+                               name="Categoria"
+                               value="Móveis"
+                               id="catMoveis">
+
+                        <label class="form-check-label"
+                               for="catMoveis">
+                            Móveis
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input categoria-radio"
+                               type="radio"
+                               name="Categoria"
+                               value="Outros"
+                               id="catOutros">
+
+                        <label class="form-check-label"
+                               for="catOutros">
+                            Outros
+                        </label>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PREÇO -->
+            <div class="col-12 col-md-6">
+
+                <div class="preco-publicar">
+
+                    <input type="text"
+                           class="form-control input-preco"
+                           id="precoProduto"
+                           name="Preco"
+                           placeholder="R$ 00,00"
+                           required>
+
+                    <button type="submit"
+                            class="btn-publicar">
+                        PUBLICAR
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+
+    <div class="mensagem-vender"
+         id="mensagemVender">
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script src="~/js/vender.js"
+            asp-append-version="true">
+    </script>
+
+}
+

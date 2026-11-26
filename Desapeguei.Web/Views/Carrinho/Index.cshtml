@@ -1,0 +1,320 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "Carrinho";
+
+    var usuarioId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "";
+}
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet"
+          href="~/css/carrinho.css"a
+          asp-append-version="true" />
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header class="header-desapeguei">
+
+
+        <!-- LOGO -->
+
+        <img src="~/img/logo.jpg"
+             class="logo-desapeguei"
+             alt="Desapeguei" />
+
+
+        <!-- NOME DO SITE -->
+
+        <h1>
+            DESAPEGUEI
+        </h1>
+
+
+        <!-- BOTÃO HOME -->
+
+        <a href="/Home/Index"
+           class="btn-home">
+
+            <img src="~/img/casa.png"
+                 alt="Página inicial" />
+
+        </a>
+
+
+    </header>
+
+
+
+    <!-- =====================================================
+         CARRINHO
+         ===================================================== -->
+
+    <main class="carrinho-container" data-usuario-id="@usuarioId">
+
+
+        <!-- TÍTULO -->
+
+        <h2 class="titulo-carrinho">
+            Meu Carrinho
+        </h2>
+
+
+
+        <!-- =================================================
+             LISTA DE PRODUTOS
+             ================================================= -->
+
+        <div id="listaCarrinho">
+        </div>
+
+
+
+        <!-- =================================================
+             RESUMO DA COMPRA
+             ================================================= -->
+
+        <div class="resumo-carrinho">
+
+
+            <h3>
+                Resumo da compra
+            </h3>
+
+
+
+            <!-- SUBTOTAL -->
+
+            <div class="linha-resumo">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <strong id="subtotal">
+                    R$ 138,90
+                </strong>
+
+            </div>
+
+
+
+            <!-- FRETE -->
+
+            <div class="linha-resumo">
+
+                <span>
+                    Frete
+                </span>
+
+                <strong>
+                    Grátis
+                </strong>
+
+            </div>
+
+
+
+            <hr />
+
+
+
+            <!-- TOTAL -->
+
+            <div class="linha-total">
+
+                <span>
+                    Total
+                </span>
+
+                <strong id="total">
+                    R$ 138,90
+                </strong>
+
+            </div>
+
+
+
+            <!-- BOTÃO PAGAMENTO -->
+
+            <button type="button"
+                    class="btn-finalizar"
+                    onclick="irParaPagamento()">
+
+                Continuar para pagamento
+
+            </button>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer class="footer-desapeguei">
+
+
+        <!-- CONTEÚDO DO FOOTER -->
+
+        <div class="footer-container">
+
+
+            <!-- ================= COLUNA 1 ================= -->
+
+            <div class="footer-coluna">
+
+                <h3>
+                    DESAPEGUEI
+                </h3>
+
+                <p>
+                    Encontre, venda e desapegue.
+                </p>
+
+            </div>
+
+
+
+            <!-- ================= COLUNA 2 ================= -->
+
+            <div class="footer-coluna">
+
+                <h3>
+                    SHOP
+                </h3>
+
+                <a href="#">
+                    Roupas
+                </a>
+
+                <a href="#">
+                    Calçados
+                </a>
+
+                <a href="#">
+                    Brinquedos
+                </a>
+
+                <a href="#">
+                    Móveis
+                </a>
+
+                <a href="#">
+                    Acessórios
+                </a>
+
+            </div>
+
+
+
+            <!-- ================= COLUNA 3 ================= -->
+
+            <div class="footer-coluna">
+
+                <h3>
+                    AJUDA
+                </h3>
+
+                <a href="#">
+                    Contato
+                </a>
+
+                <a href="#">
+                    Perguntas frequentes
+                </a>
+
+                <a href="#">
+                    Como vender
+                </a>
+
+                <a href="#">
+                    Como comprar
+                </a>
+
+            </div>
+
+
+
+            <!-- ================= COLUNA 4 ================= -->
+
+            <div class="footer-coluna">
+
+                <h3>
+                    SOBRE
+                </h3>
+
+                <a href="#">
+                    Quem somos
+                </a>
+
+                <a href="#">
+                    Nossa história
+                </a>
+
+                <a href="#">
+                    Termos de Serviço
+                </a>
+
+                <a href="#">
+                    Privacidade
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- LINHA DO FOOTER -->
+
+        <div class="footer-linha"></div>
+
+
+
+        <!-- COPYRIGHT -->
+
+        <div class="footer-copy">
+
+            © 2026 Desapeguei. Todos os direitos reservados.
+
+        </div>
+
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script src="~/js/carrinho.js"
+            asp-append-version="true"></script>
+
+
+</body>
+
+</html>

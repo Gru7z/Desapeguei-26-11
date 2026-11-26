@@ -1,0 +1,307 @@
+﻿/* ================= QUERO VENDER (restyle) ================= */
+
+.vender-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 28px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(239,200,167,0.2);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    animation: apareceCheckout 0.35s ease;
+}
+
+
+/* ================= IMAGEM E VÍDEO ================= */
+
+.upload-box {
+    background: #efc8a7;
+    border: 3px dashed #a85f2d;
+    border-radius: 14px;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #4a2c17;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+    text-align: center;
+    padding: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+    .upload-box:hover {
+        background: #e6b98d;
+        border-color: #6f472f;
+        transform: translateY(-2px);
+    }
+
+
+    /* Ícone */
+
+    .upload-box img.icone-upload {
+        width: 45px;
+        height: 45px;
+        margin-bottom: 8px;
+        object-fit: contain;
+    }
+
+
+    /* Preview da imagem */
+
+    .upload-box img.preview-upload {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+
+    /* Preview do vídeo */
+
+    .upload-box video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #efc8a7;
+        display: none;
+    }
+
+/* ================= DESCRIÇÃO ================= */
+
+.descricao-produto {
+    background: #efc8a7;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    height: 160px;
+    resize: none;
+    padding: 15px;
+    color: #4a2c17;
+    transition: 0.2s;
+}
+
+    .descricao-produto:focus {
+        border-color: #a85f2d;
+        box-shadow: 0 0 0 3px rgba(168,95,45,0.2);
+    }
+
+    .descricao-produto::placeholder {
+        color: #7a5238;
+    }
+
+
+/* ================= TÍTULO ================= */
+
+.titulo-produto-input {
+    background: #efc8a7;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 12px 15px;
+    color: #4a2c17;
+    font-weight: bold;
+    margin-bottom: 18px;
+    transition: 0.2s;
+}
+
+    .titulo-produto-input:focus {
+        border-color: #a85f2d;
+        box-shadow: 0 0 0 3px rgba(168,95,45,0.2);
+    }
+
+
+/* ================= CATEGORIA ================= */
+
+.categoria-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px;
+    margin-top: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+    .categoria-box .form-check {
+        margin-bottom: 8px;
+    }
+
+    .categoria-box strong {
+        color: #4a2c17;
+    }
+
+
+/* ================= PREÇO E BOTÃO ================= */
+
+.preco-publicar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.input-preco {
+    background: #efc8a7;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-weight: bold;
+    color: #4a2c17;
+    transition: 0.2s;
+}
+
+    .input-preco:focus {
+        border-color: #a85f2d;
+        box-shadow: 0 0 0 3px rgba(168,95,45,0.2);
+    }
+
+
+/* ================= BOTÃO PUBLICAR ================= */
+
+.btn-publicar {
+    background: linear-gradient(135deg, #4fc989, #3cb371);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 14px rgba(60,179,113,0.4);
+    transition: 0.25s ease;
+}
+
+    .btn-publicar:hover {
+        background: linear-gradient(135deg, #3cb371, #2e8b57);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(46,139,87,0.5);
+    }
+
+
+/* ================= MENSAGEM ================= */
+
+.mensagem-vender {
+    max-width: 900px;
+    margin: 10px auto 0;
+    padding: 0 15px;
+}
+
+
+
+/* =========================================
+   CARROSSEL DE IMAGENS - QUERO VENDER
+========================================= */
+
+.upload-box#boxImagens {
+    height: auto;
+    min-height: 220px;
+    overflow: visible;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 10px;
+    cursor: default;
+}
+
+.preview-imagens {
+    width: 100%;
+    height: 160px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #e6b98d;
+    border-radius: 10px;
+}
+
+.imagem-atual {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.seta-imagem {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.85);
+    color: #a85f2d;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 2;
+    display: none;
+}
+
+#btnImagemAnterior {
+    left: 5px;
+}
+
+#btnProximaImagem {
+    right: 5px;
+}
+
+.contador-imagens {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.65);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.btn-adicionar-imagem {
+    width: 100%;
+    background: #a85f2d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    .btn-adicionar-imagem:hover {
+        background: #82451f;
+    }
+
+
+/* =========================================
+   ALINHAMENTO DAS ÁREAS DE IMAGEM, VÍDEO E DESCRIÇÃO
+========================================= */
+
+@media (min-width: 768px) {
+
+    .row.g-3 {
+        align-items: stretch;
+    }
+
+        .row.g-3 > div {
+            display: flex;
+        }
+
+    #boxImagens,
+    #boxVideo,
+    .descricao-produto {
+        width: 100%;
+    }
+
+    #boxVideo,
+    .descricao-produto {
+        height: 100%;
+        min-height: 220px;
+        box-sizing: border-box;
+    }
+}
