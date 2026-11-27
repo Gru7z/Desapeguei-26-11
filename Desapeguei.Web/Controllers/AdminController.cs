@@ -92,6 +92,10 @@ namespace Desapeguei.Web.Controllers
             // Remove a validação de campos que não fazem parte do formulário de edição
             ModelState.Remove(nameof(Produto.CriadoPor));
             ModelState.Remove(nameof(Produto.ImagemUrl));
+            ModelState.Remove(nameof(Produto.Preco)); // o preço já foi lido manualmente acima
+
+            if (produtoEditado.Preco < 0.01m || produtoEditado.Preco > 999999m)
+                ModelState.AddModelError(nameof(Produto.Preco), "O preço deve ser maior que zero.");
 
             if (!ModelState.IsValid)
             {
@@ -121,16 +125,19 @@ namespace Desapeguei.Web.Controllers
         }
 
         // POST /Admin/Apagar/{id}
+        // POST /Admin/Apagar/{id}
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Apagar(Guid id)
         {
             var produto = await _api.ObterPorIdAsync(id);
 
-            await _api.ApagarAsync(id);
+            var (sucesso, erro) = await _api.ApagarAsync(id);
 
-            if (produto != null)
-                TempData["MensagemAdmin"] = $"Produto \"{produto.Titulo}\" apagado com sucesso.";
+            if (sucesso)
+                TempData["MensagemAdmin"] = $"Produto \"{produto?.Titulo}\" apagado com sucesso.";
+            else
+                TempData["ErroAdmin"] = $"Não foi possível apagar o produto: {erro}";
 
             return RedirectToAction(nameof(Index));
         }

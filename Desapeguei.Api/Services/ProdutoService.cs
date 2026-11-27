@@ -6,10 +6,12 @@ namespace Desapeguei.Api.Services
     public class ProdutoService
     {
         private readonly ProdutoRepository _repository;
+        private readonly IWebHostEnvironment _environment;
 
-        public ProdutoService(ProdutoRepository repository)
+        public ProdutoService(ProdutoRepository repository, IWebHostEnvironment environment)
         {
             _repository = repository;
+            _environment = environment;
         }
 
         public async Task<List<Produto>> GetAllAsync(string? categoria)
@@ -50,19 +52,14 @@ namespace Desapeguei.Api.Services
         }
 
         public async Task<Produto?> UpdateAsync(
-    Guid id,
-    ProdutoInput input,
-    IFormFile? imagem)
+            Guid id,
+            ProdutoInput input,
+            IFormFile? imagem)
         {
             var produto = await _repository.GetByIdAsync(id);
 
             if (produto == null)
                 return null;
-
-            // Produto vendido não pode ser alterado.
-            if (await _repository.FoiVendidoAsync(id))
-                throw new ArgumentException(
-                    "Produto já vendido não pode ser alterado.");
 
             Validar(input);
 
@@ -74,22 +71,35 @@ namespace Desapeguei.Api.Services
             if (input.Disponivel.HasValue)
                 produto.Disponivel = input.Disponivel.Value;
 
-            // Atualiza a imagem somente se uma nova foi enviada.
+            // Atualiza a imagem principal somente se uma nova foi enviada.
             if (imagem != null && imagem.Length > 0)
             {
-                if (!imagem.ContentType.StartsWith(
-                        "image/",
-                        StringComparison.OrdinalIgnoreCase)
+                if (!imagem.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase)
                     || imagem.Length > 10 * 1024 * 1024)
                 {
-                    throw new ArgumentException(
-                        "A imagem deve ser válida e ter até 10 MB.");
+                    throw new ArgumentException("A imagem deve ser válida e ter até 10 MB.");
                 }
 
                 var pastaUploads = Path.Combine(
-                    _repository.GetType().Assembly.Location
-                        .Substring(0, 0),
+                    _environment.WebRootPath ?? Path.Combine(_environment.ContentRootPath, "wwwroot"),
                     "uploads");
+
+                Directory.CreateDirectory(pastaUploads);
+
+                var nome = $"{Guid.NewGuid():N}{Path.GetExtension(imagem.FileName)}";
+
+                await using (var stream = File.Create(Path.Combine(pastaUploads, nome)))
+                {
+                    await imagem.CopyToAsync(stream);
+                }
+
+                var url = $"/uploads/{nome}";
+
+                var lista = produto.ImagensUrls;
+                if (lista.Count > 0) lista[0] = url; else lista.Add(url);
+
+                produto.ImagensUrls = lista;
+                produto.ImagemUrl = url;
             }
 
             await _repository.SaveChangesAsync();
@@ -102,12 +112,11 @@ namespace Desapeguei.Api.Services
             var produto = await _repository.GetByIdAsync(id);
             if (produto == null) return false;
 
-            // Regra: produto vendido não pode ser apagado
-            if (await _repository.FoiVendidoAsync(id))
-                throw new ArgumentException("Produto já vendido não pode ser apagado.");
+            // Admin pode apagar mesmo produto vendido: remove antes a venda/avaliação
+            await _repository.RemoverVendaEAvaliacaoAsync(id);
 
             _repository.Delete(produto);
-            await _repository.SaveChangesAsync();
+            await _repository.SaveChangesAsync(); // um único SaveChanges = uma transação
 
             return true;
         }

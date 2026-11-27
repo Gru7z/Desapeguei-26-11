@@ -30,6 +30,21 @@ namespace Desapeguei.Api.Repositories
                 .OrderByDescending(p => p.DataCriacao)
                 .ToListAsync();
         }
+        // Remove a venda do produto (e a avaliação dela) para permitir apagar o produto
+        public async Task RemoverVendaEAvaliacaoAsync(Guid produtoId)
+        {
+            var venda = await _context.Vendas
+                .FirstOrDefaultAsync(v => v.ProdutoId == produtoId);
+
+            if (venda == null) return;
+
+            var avaliacoes = await _context.Avaliacoes
+                .Where(a => a.VendaId == venda.Id)
+                .ToListAsync();
+
+            _context.Avaliacoes.RemoveRange(avaliacoes);
+            _context.Vendas.Remove(venda);
+        }
 
         public async Task<Produto?> GetByIdAsync(Guid id)
         {

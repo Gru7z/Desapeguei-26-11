@@ -31,6 +31,10 @@
     {
         <div class="alert alert-success admin-alerta">@TempData["MensagemAdmin"]</div>
     }
+    @if (TempData["ErroAdmin"] != null)
+    {
+        <div class="alert alert-danger admin-alerta">@TempData["ErroAdmin"]</div>
+    }
 
     @if (!Model.Any())
     {

@@ -119,35 +119,23 @@ builder.Services.AddCors(options =>
 });
 var app = builder.Build();
 
-app.UseHttpsRedirection();
-
-app.UseStaticFiles();
-
-app.UseRouting();
-
-app.UseCors("WebPolicy");
-
-app.UseAuthentication();
-
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();
 using (var scope = app.Services.CreateScope())
 {
-    var db = scope.ServiceProvider
-        .GetRequiredService<ProdutoContext>();
-
+    var db = scope.ServiceProvider.GetRequiredService<ProdutoContext>();
     await DbDefineAdmin.SeedAdminAsync(db);
 }
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseMigrationsEndPoint();
     app.MapOpenApi();
 }
 
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+app.UseRouting();
+app.UseCors("WebPolicy");
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 
 app.Run();

@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Desapeguei.Tests/Desapeguei.Tests.csproj" Id="4eb23962-436e-4fce-8075-24f00932e2f1" />
   <Project Path="Desapeguei.Web/Desapeguei.Web.csproj" />
   <Project Path="Desapeguei.Api/Desapeguei.Api.csproj" />
 </Solution>
