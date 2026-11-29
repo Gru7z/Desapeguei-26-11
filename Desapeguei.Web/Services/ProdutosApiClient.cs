@@ -26,9 +26,21 @@ namespace Desapeguei.Web.Services
                     "InternalApiKey não configurada.");
         }
 
+        public string? ObterUrlImagem(string? imagemUrl)
+        {
+            if (string.IsNullOrWhiteSpace(imagemUrl))
+                return null;
+
+            if (Uri.TryCreate(imagemUrl, UriKind.Absolute, out var urlCompleta))
+                return urlCompleta.ToString();
+
+            return new Uri(_http.BaseAddress!, imagemUrl).ToString();
+        }
+
         // =========================================================
         // CHAVE INTERNA
         // =========================================================
+
 
         private void AdicionarChaveInterna()
         {

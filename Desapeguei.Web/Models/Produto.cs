@@ -32,6 +32,9 @@ namespace Desapeguei.Web.Models
 
         public string? CriadoPor { get; set; }
 
+        // Id (na API) de quem anunciou o produto.
+        public Guid? VendedorId { get; set; }
+
         public DateTime DataCriacao { get; set; }
 
         public bool Disponivel { get; set; } = true;

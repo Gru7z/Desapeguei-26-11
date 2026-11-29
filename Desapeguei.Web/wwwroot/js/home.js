@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
     const produtosContainer = document.getElementById("produtosContainer");
@@ -8,6 +7,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const categoriaFiltro = (produtosContainer.dataset.categoria || "").trim();
     const usuarioId = (produtosContainer.dataset.usuarioId || "").trim();
+    const apiUsuarioId = (produtosContainer.dataset.apiUsuarioId || "").trim().toLowerCase();
+
+    // Verdadeiro se o produto foi anunciado pelo usuário logado.
+    function ehProdutoProprio(produto) {
+        return !!apiUsuarioId &&
+            !!produto.vendedorId &&
+            String(produto.vendedorId).toLowerCase() === apiUsuarioId;
+    }
 
     // Cada usuário terá seu próprio carrinho.
     const chaveCarrinho = usuarioId
@@ -113,29 +120,29 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         // Troca as fotos dos produtos a cada 8 segundos.
-temporizadorImagens = setInterval(function () {
+        temporizadorImagens = setInterval(function () {
 
-    const cards = produtosContainer.querySelectorAll(".card-produto");
+            const cards = produtosContainer.querySelectorAll(".card-produto");
 
-    cards.forEach(card => {
+            cards.forEach(card => {
 
-        const index = Number(card.dataset.produtoIndex);
-        const produto = produtosExibidos[index];
-        const imagem = card.querySelector(".imagem-produto-card");
+                const index = Number(card.dataset.produtoIndex);
+                const produto = produtosExibidos[index];
+                const imagem = card.querySelector(".imagem-produto-card");
 
-        if (!produto || !imagem || produto.imagens.length <= 1) return;
+                if (!produto || !imagem || produto.imagens.length <= 1) return;
 
-        let proximaImagem = Number(imagem.dataset.imagemAtual) + 1;
+                let proximaImagem = Number(imagem.dataset.imagemAtual) + 1;
 
-        if (proximaImagem >= produto.imagens.length) {
-            proximaImagem = 0;
-        }
+                if (proximaImagem >= produto.imagens.length) {
+                    proximaImagem = 0;
+                }
 
-        imagem.dataset.imagemAtual = proximaImagem;
-        imagem.src = produto.imagens[proximaImagem];
-    });
+                imagem.dataset.imagemAtual = proximaImagem;
+                imagem.src = produto.imagens[proximaImagem];
+            });
 
-}, 8000);
+        }, 8000);
     }
 
     // ---------- FILTROS ----------
@@ -200,7 +207,8 @@ temporizadorImagens = setInterval(function () {
                     imagem: imagens[0] || "/img/produto1.jpg",
                     imagens: imagens,
                     video: video,
-                    descricao: p.descricao || ""
+                    descricao: p.descricao || "",
+                    vendedorId: p.vendedorId || null
                 };
             });
 
@@ -363,9 +371,20 @@ temporizadorImagens = setInterval(function () {
                 })}
             </h3>
 
-            <p>${produto.descricao || "Sem descrição disponível."}</p>
+            <p style="overflow-wrap: anywhere;
+                      word-break: break-word;
+                      white-space: pre-wrap;
+                      margin: 0;
+                    ">${produto.descricao || "Sem descrição disponível."}</p>
 
-            <p>⭐⭐⭐⭐⭐ 5,0 (avaliação demonstrativa)</p>
+            <p style="font-size: 0.85rem;
+                      color: #6c757d;
+                      margin: 0;
+                    ">
+                Desapeguei não se responsabiliza pela qualidade dos produtos,
+                devolução apenas entrando em contato com o vendedor.
+                Boas compras!
+            </p>
 
             <div style="
                 display: flex;
@@ -466,35 +485,50 @@ temporizadorImagens = setInterval(function () {
             }
         });
 
+        // ---------- BLOQUEIO: NÃO COMPRAR O PRÓPRIO PRODUTO ----------
+        const produtoProprio = ehProdutoProprio(produto);
+
+        if (produtoProprio) {
+            const botoesCompra = document.getElementById("comprarAgora").parentElement;
+
+            botoesCompra.innerHTML = `
+                <div class="alert alert-warning w-100 mb-0">
+                    Este anúncio é seu, por isso você não pode comprá-lo.
+                </div>
+            `;
+        }
+
         // ---------- COMPRAR AGORA ----------
-        document.getElementById("comprarAgora")
+        const botaoComprarAgora = document.getElementById("comprarAgora");
+
+        if (botaoComprarAgora) botaoComprarAgora
             .addEventListener("click", function () {
 
                 if (!exigirLogin()) return;
 
-                let carrinho = obterCarrinho();
+                // Comprar agora: inicia um carrinho somente com o produto escolhido
+                let carrinho = [];
 
-                if (!produtoEstaNoCarrinho(produto.id)) {
+                carrinho.push({
+                    id: produto.id,
+                    nome: produto.nome,
+                    preco: produto.preco,
+                    imagem: produto.imagem,
+                    imagens: produto.imagens,
+                    video: produto.video,
+                    descricao: produto.descricao,
+                    quantidade: 1
+                });
 
-                    carrinho.push({
-                        id: produto.id,
-                        nome: produto.nome,
-                        preco: produto.preco,
-                        imagem: produto.imagem,
-                        imagens: produto.imagens,
-                        video: produto.video,
-                        descricao: produto.descricao,
-                        quantidade: 1
-                    });
-
-                    salvarCarrinho(carrinho);
-                }
+                salvarCarrinho(carrinho);
 
                 window.location.href = "/Pagamento/Index";
             });
 
         // ---------- ADICIONAR AO CARRINHO ----------
         const botaoCarrinho = document.getElementById("adicionarAoCarrinho");
+
+        if (!botaoCarrinho) return;
 
         if (!usuarioId) {
             botaoCarrinho.textContent = "Entre para adicionar";

@@ -283,6 +283,274 @@ main {
    5. PAGAMENTO
    ========================================================= */
 
+/* CAMPO DO CÓDIGO PIX */
+#codigoPix {
+    width: 100%;
+    min-height: 85px;
+    padding: 14px;
+    background-color: #fff8ef;
+    border: 2px solid #c28a5b;
+    border-radius: 10px;
+    color: #633719;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+    resize: none;
+    outline: none;
+    box-shadow: 0 3px 8px rgba(99, 55, 25, 0.10);
+}
+
+    #codigoPix:focus {
+        border-color: #a85f2d;
+        box-shadow: 0 0 0 3px rgba(168, 95, 45, 0.15);
+    }
+
+
+/* BOTÃO VOLTAR DO PAGAMENTO */
+#btnVoltarPix {
+    background: linear-gradient(135deg, #a85f2d, #80451f);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    padding: 12px;
+    transition: 0.25s ease;
+}
+
+    #btnVoltarPix:hover {
+        background: linear-gradient(135deg, #80451f, #633719);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 12px rgba(99, 55, 25, 0.25);
+    }
+
+
+
+
+/* ===== BOLETO DESAPEGUEI ===== */
+
+.boleto-container {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 35px;
+    background: linear-gradient(145deg, #fbe3ca, #f0c9a9);
+    border-top: 6px solid #a85f2d;
+    border-radius: 22px;
+    box-shadow: 0 15px 35px rgba(70, 38, 18, 0.25);
+    text-align: center;
+}
+
+.boleto-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #d3a17c;
+}
+
+    .boleto-cabecalho h2 {
+        color: #87451f;
+        font-size: 25px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .boleto-cabecalho span {
+        color: #87451f;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+.boleto-titulo {
+    margin: 25px 0;
+}
+
+    .boleto-titulo h3 {
+        color: #633719;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .boleto-titulo p {
+        color: #54321e;
+        font-size: 15px;
+    }
+
+.boleto-documento {
+    background: #fffaf4;
+    border: 1px solid #dfbd9e;
+    border-radius: 14px;
+    padding: 25px;
+    text-align: left;
+    box-shadow: 0 5px 15px rgba(99, 55, 25, 0.10);
+}
+
+.boleto-beneficiario {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e4cbb5;
+}
+
+.boleto-documento small {
+    color: #956342;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.boleto-beneficiario strong {
+    color: #633719;
+    font-size: 19px;
+}
+
+.boleto-dados {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    padding: 22px 0;
+    border-bottom: 1px solid #e4cbb5;
+}
+
+    .boleto-dados div {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .boleto-dados strong {
+        color: #633719;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+.boleto-valor {
+    grid-column: 1 / -1;
+    background: #f7e8d9;
+    padding: 14px;
+    border-radius: 9px;
+}
+
+    .boleto-valor strong {
+        color: #87451f;
+        font-size: 23px;
+    }
+
+.boleto-linha {
+    margin-top: 22px;
+}
+
+    .boleto-linha label {
+        display: block;
+        color: #633719;
+        font-size: 12px;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+#linhaDigitavel {
+    width: 100%;
+    min-height: 55px;
+    padding: 12px;
+    border: 1px solid #c28a5b;
+    border-radius: 9px;
+    background: #fff;
+    color: #633719;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#btnCopiarBoleto {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #a85f2d;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    #btnCopiarBoleto:hover {
+        background: #80451f;
+    }
+
+.boleto-barras {
+    height: 65px;
+    margin: 25px 0 12px;
+    background: repeating-linear-gradient( 90deg, #222 0px, #222 2px, #fff 2px, #fff 4px, #222 4px, #222 7px, #fff 7px, #fff 10px );
+}
+
+.boleto-aviso {
+    text-align: center;
+    color: #956342;
+    font-size: 10px;
+    margin: 12px 0 0;
+}
+
+.btn-confirmar-pagamento,
+.btn-voltar-pagamento {
+    width: 100%;
+    padding: 14px;
+    margin-top: 14px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn-confirmar-pagamento {
+    background: linear-gradient(135deg, #a85f2d, #80451f);
+    box-shadow: 0 5px 12px rgba(99, 55, 25, 0.20);
+}
+
+    .btn-confirmar-pagamento:hover {
+        background: #633719;
+        transform: translateY(-2px);
+    }
+
+.btn-voltar-pagamento {
+    background: #a85f2d;
+}
+
+    .btn-voltar-pagamento:hover {
+        background: #80451f;
+        transform: translateY(-2px);
+    }
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    .boleto-container {
+        padding: 20px;
+        margin: 15px;
+    }
+
+    .boleto-documento {
+        padding: 16px;
+    }
+
+    .boleto-dados {
+        grid-template-columns: 1fr;
+    }
+
+    .boleto-valor {
+        grid-column: auto;
+    }
+
+    .boleto-cabecalho h2 {
+        font-size: 21px;
+    }
+}
+
 .painel-pagamento {
     background: linear-gradient(180deg, #fbe3c9 0%, #efc8a7 100%);
     max-width: 480px;
@@ -349,7 +617,7 @@ main {
 }
 
 .btn-confirmar-pagamento {
-    background: linear-gradient(135deg, #e0503f, #c0392b);
+    background: linear-gradient(135deg, #a85f2d, #80451f);
     color: white;
     border: none;
     width: 100%;
@@ -358,15 +626,15 @@ main {
     font-weight: bold;
     margin-top: 14px;
     letter-spacing: 0.5px;
-    box-shadow: 0 6px 14px rgba(192, 57, 43, 0.4);
+    box-shadow: 0 6px 14px rgba(128, 69, 31, 0.35);
     transition: 0.25s ease;
 }
 
     .btn-confirmar-pagamento:hover {
-        background: linear-gradient(135deg, #c0392b, #922b21);
+        background: linear-gradient(135deg, #80451f, #633719);
         color: white;
         transform: translateY(-2px);
-        box-shadow: 0 8px 18px rgba(146, 43, 33, 0.5);
+        box-shadow: 0 8px 18px rgba(99, 55, 25, 0.4);
     }
 
 

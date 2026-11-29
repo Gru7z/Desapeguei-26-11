@@ -66,6 +66,19 @@ namespace Desapeguei.Web.Controllers
                 });
             }
 
+            // Busca o ID correspondente do usuário na API
+            var dadosPessoais = await _context.DadosPessoais
+                .FirstOrDefaultAsync(d => d.UserId == usuarioId);
+
+            if (dadosPessoais?.ApiUsuarioId == null)
+            {
+                return BadRequest(new
+                {
+                    sucesso = false,
+                    mensagem = "Não foi possível identificar sua conta na API."
+                });
+            }
+
             decimal total = 0;
             var produtosVerificados = new List<object>();
             var idsUtilizados = new HashSet<Guid>();
@@ -121,6 +134,17 @@ namespace Desapeguei.Web.Controllers
                     });
                 }
 
+                // Ninguém pode comprar o próprio anúncio
+                if (produto.VendedorId.HasValue &&
+                    produto.VendedorId.Value == dadosPessoais.ApiUsuarioId.Value)
+                {
+                    return BadRequest(new
+                    {
+                        sucesso = false,
+                        mensagem = $"Você não pode comprar o seu próprio produto ({produto.Titulo}). Remova-o do carrinho."
+                    });
+                }
+
                 // Usa o preço cadastrado na API
                 total += produto.Preco;
 
@@ -131,19 +155,6 @@ namespace Desapeguei.Web.Controllers
                     Preco = produto.Preco,
                     Quantidade = 1,
                     ImagemUrl = produto.ImagemUrl
-                });
-            }
-
-            // Busca o ID correspondente do usuário na API
-            var dadosPessoais = await _context.DadosPessoais
-                .FirstOrDefaultAsync(d => d.UserId == usuarioId);
-
-            if (dadosPessoais?.ApiUsuarioId == null)
-            {
-                return BadRequest(new
-                {
-                    sucesso = false,
-                    mensagem = "Não foi possível identificar sua conta na API."
                 });
             }
 

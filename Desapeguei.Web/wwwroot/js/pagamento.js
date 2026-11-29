@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
     // IDENTIFICA O USUÁRIO E O CARRINHO
@@ -28,12 +27,39 @@ document.addEventListener("DOMContentLoaded", function () {
 
             opcao.classList.add("selecionada");
 
-            opcao.querySelector("input[type=radio]").checked = true;
+            const radio = opcao.querySelector("input[type=radio]");
+
+            if (radio) {
+                radio.checked = true;
+            }
         });
     });
 
     if (opcoes.length > 0) {
         opcoes[0].classList.add("selecionada");
+    }
+
+    // GERAR CÓDIGO PIX DEMONSTRATIVO
+    function gerarCodigoPix() {
+
+        const codigo = `DESAPEGUEI-PAGAMENTO-${Date.now()}-${Math.random().toString(36).repeat(4).substring(2, 30).toUpperCase()}-COMPRA-${Date.now()}`;
+
+        const areaPix = document.getElementById("areaPix");
+        const campoCodigo = document.getElementById("codigoPix");
+        const qrCode = document.getElementById("qrcodePix");
+
+        campoCodigo.value = codigo;
+
+        document.getElementById("opcoesPagamento").style.display = "none";
+        areaPix.style.display = "block";
+
+        qrCode.innerHTML = "";
+
+        new QRCode(qrCode, {
+            text: codigo,
+            width: 200,
+            height: 200
+        });
     }
 
     // FINALIZAR COMPRA
@@ -93,7 +119,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // CONFIRMAR FORMA DE PAGAMENTO
+    // CONTINUAR PARA A FORMA DE PAGAMENTO ESCOLHIDA
     const btnConfirmar = document.getElementById("btnConfirmarPagamento");
 
     if (btnConfirmar) {
@@ -108,12 +134,129 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
+            const opcoesPagamento = document.getElementById("opcoesPagamento");
+            const areaPix = document.getElementById("areaPix");
+            const areaBoleto = document.getElementById("areaBoleto");
+
+            // CARTÃO
             if (selecionado.value === "cartao") {
                 window.location.href = "/Pagamento/CartaoCredito";
                 return;
             }
 
-            finalizarCompra(selecionado.value);
+            // PIX
+            if (selecionado.value === "pix") {
+                gerarCodigoPix();
+                return;
+            }
+
+            // BOLETO
+            if (selecionado.value === "boleto") {
+
+                opcoesPagamento.style.display = "none";
+                areaBoleto.style.display = "block";
+
+                const carrinho = obterCarrinho();
+
+                const total = carrinho.reduce((soma, produto) => {
+                    return soma +
+                        (Number(produto.preco) * Number(produto.quantidade || 1));
+                }, 0);
+
+                // VENCIMENTO EM 3 DIAS ÚTEIS
+                const vencimento = new Date();
+                let diasAdicionados = 0;
+
+                while (diasAdicionados < 3) {
+                    vencimento.setDate(vencimento.getDate() + 1);
+
+                    const dia = vencimento.getDay();
+
+                    if (dia !== 0 && dia !== 6) {
+                        diasAdicionados++;
+                    }
+                }
+
+                document.getElementById("dataVencimento").textContent =
+                    vencimento.toLocaleDateString("pt-BR");
+
+                document.getElementById("valorBoleto").textContent =
+                    total.toLocaleString("pt-BR", {
+                        style: "currency",
+                        currency: "BRL"
+                    });
+
+                document.getElementById("numeroBoleto").textContent =
+                    "DEMO-" + Date.now();
+
+                // LINHA DIGITÁVEL FICTÍCIA
+                let numeroFalso = "";
+
+                for (let i = 0; i < 60; i++) {
+                    numeroFalso += Math.floor(Math.random() * 10);
+                }
+
+                document.getElementById("linhaDigitavel").value =
+                    numeroFalso;
+
+                return;
+            }
+
+        });
+    }
+
+    // VOLTAR DO PIX
+    const btnVoltarPix = document.getElementById("btnVoltarPix");
+
+    if (btnVoltarPix) {
+        btnVoltarPix.addEventListener("click", function () {
+            document.getElementById("areaPix").style.display = "none";
+            document.getElementById("opcoesPagamento").style.display = "block";
+        });
+    }
+
+    // CONFIRMAR COMPRA PELO PIX
+    const btnConfirmarPix = document.getElementById("btnConfirmarPix");
+
+    if (btnConfirmarPix) {
+        btnConfirmarPix.addEventListener("click", function () {
+            finalizarCompra("pix");
+        });
+    }
+
+    // VOLTAR DO BOLETO
+    const btnVoltarBoleto = document.getElementById("btnVoltarBoleto");
+
+    if (btnVoltarBoleto) {
+        btnVoltarBoleto.addEventListener("click", function () {
+            document.getElementById("areaBoleto").style.display = "none";
+            document.getElementById("opcoesPagamento").style.display = "block";
+        });
+    }
+
+    // CONFIRMAR COMPRA NO BOLETO
+    const btnConfirmarBoleto = document.getElementById("btnConfirmarBoleto");
+
+    if (btnConfirmarBoleto) {
+        btnConfirmarBoleto.addEventListener("click", function () {
+            finalizarCompra("boleto");
+        });
+    }
+
+    // COPIAR LINHA DIGITÁVEL DO BOLETO
+    const btnCopiarBoleto = document.getElementById("btnCopiarBoleto");
+
+    if (btnCopiarBoleto) {
+        btnCopiarBoleto.addEventListener("click", async function () {
+
+            const linha = document.getElementById("linhaDigitavel").value;
+
+            try {
+                await navigator.clipboard.writeText(linha);
+                alert("Linha digitável copiada!");
+            } catch {
+                alert("Não foi possível copiar a linha digitável.");
+            }
         });
     }
 
@@ -170,6 +313,23 @@ document.addEventListener("DOMContentLoaded", function () {
                 .replace(/\D/g, "")
                 .slice(0, 4)
                 .replace(/(\d{2})(\d)/, "$1/$2");
+        });
+    }
+
+    // COPIAR CÓDIGO PIX
+    const btnCopiarPix = document.getElementById("btnCopiarPix");
+
+    if (btnCopiarPix) {
+        btnCopiarPix.addEventListener("click", async function () {
+
+            const codigo = document.getElementById("codigoPix").value;
+
+            try {
+                await navigator.clipboard.writeText(codigo);
+                alert("Código copiado!");
+            } catch {
+                alert("Não foi possível copiar o código.");
+            }
         });
     }
 

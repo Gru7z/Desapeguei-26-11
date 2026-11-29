@@ -50,6 +50,7 @@ namespace Desapeguei.Web.Areas.Identity.Pages.Account.Manage
 
                 foreach (var produto in produtos)
                 {
+                    produto.ImagemUrl = _produtosApi.ObterUrlImagem(produto.ImagemUrl);
                     var resumo = await _produtosApi
                         .ObterAvaliacoesProdutoAsync(
                             produto.Id,

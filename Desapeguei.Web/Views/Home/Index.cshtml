@@ -2,6 +2,7 @@
     ViewData["Title"] = "Página inicial";
     var categoriaFiltro = ViewData["CategoriaFiltro"]?.ToString() ?? "";
     var usuarioId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "";
+    var apiUsuarioId = ViewData["ApiUsuarioId"]?.ToString() ?? "";
 }
 
 <div class="container py-4">
@@ -9,7 +10,8 @@
     <div class="row g-4"
          id="produtosContainer"
          data-categoria="@categoriaFiltro"
-         data-usuario-id="@usuarioId">
+         data-usuario-id="@usuarioId"
+         data-api-usuario-id="@apiUsuarioId">
     </div>
 
 </div>

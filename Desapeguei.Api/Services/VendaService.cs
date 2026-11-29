@@ -25,6 +25,9 @@ namespace Desapeguei.Api.Services
             if (!produto.Disponivel)
                 throw new ArgumentException("Este produto não está disponível.");
 
+            if (produto.VendedorId.HasValue && produto.VendedorId.Value == compradorId)
+                throw new ArgumentException("Você não pode comprar o seu próprio produto.");
+
             var venda = new Venda
             {
                 ProdutoId = produto.Id,
@@ -72,6 +75,10 @@ namespace Desapeguei.Api.Services
                 if (!produto.Disponivel)
                     throw new ArgumentException(
                         $"O produto {produto.Titulo} não está disponível.");
+
+                if (produto.VendedorId.HasValue && produto.VendedorId.Value == compradorId)
+                    throw new ArgumentException(
+                        $"Você não pode comprar o seu próprio produto ({produto.Titulo}).");
             }
 
             var vendas = new List<Venda>();
