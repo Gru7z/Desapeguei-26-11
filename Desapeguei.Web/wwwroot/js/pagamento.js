@@ -154,6 +154,11 @@ document.addEventListener("DOMContentLoaded", function () {
             if (selecionado.value === "boleto") {
 
                 opcoesPagamento.style.display = "none";
+
+                // esconde o painel vazio (o boleto fica fora dele)
+                const painelPagamento = document.querySelector(".painel-pagamento");
+                if (painelPagamento) painelPagamento.style.display = "none";
+
                 areaBoleto.style.display = "block";
 
                 const carrinho = obterCarrinho();
@@ -230,6 +235,11 @@ document.addEventListener("DOMContentLoaded", function () {
     if (btnVoltarBoleto) {
         btnVoltarBoleto.addEventListener("click", function () {
             document.getElementById("areaBoleto").style.display = "none";
+
+            // mostra o painel de volta
+            const painelPagamento = document.querySelector(".painel-pagamento");
+            if (painelPagamento) painelPagamento.style.display = "";
+
             document.getElementById("opcoesPagamento").style.display = "block";
         });
     }
